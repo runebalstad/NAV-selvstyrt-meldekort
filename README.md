@@ -36,7 +36,22 @@ pi-agent                   styrer Chrome via mcp__browse:
 ## Krav
 
 - Linux (laget på [Omarchy](https://omarchy.org), se tilpasning nedenfor)
-- [pi coding agent](https://github.com/badlogic/pi-mono) med `mcp__browse` ( nettleserstyring av din egen Chrome)
+- [pi coding agent](https://github.com/earendil-works/pi) – krever Node.js 22.19 eller nyere:
+
+  ```bash
+  curl -fsSL https://pi.dev/install.sh | sh
+  ```
+
+  (Alternativt: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`)
+
+- [browse](https://github.com/anomalyco/browse) – nettleserstyring av din egen Chrome via `mcp__browse`-verktøyene:
+
+  ```bash
+  curl -fsSL https://opencode.ai/browse/install | bash
+  ```
+
+  Installeren registrerer `mcp__browse` i `~/.pi/agent/mcp.json` og leder deg gjennom Chrome-utvidelsen og parkoblingen. Du bruker din egen Chrome-profil, så innlogginger og utvidelser er allerede på plass – slik kan agenten låse BankID-innloggingen over til deg.
+
 - Chrome/Chromium
 - `systemd` (user units)
 - Valgfritt: `kdeconnect-cli` for å åpne meldekort-siden på telefonen automatisk
