@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send meldekort – MOCK</title>
+<style>
+  body{font-family:sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#26292e}
+  .mockbanner{background:#ffdf00;padding:8px 16px;font-weight:bold;margin:-16px -16px 16px}
+  .steps{display:flex;gap:8px;list-style:none;padding:0;font-size:13px}
+  .steps li{padding:4px 10px;background:#e9eaec;border-radius:4px}
+  .steps li.active{background:#00293d;color:#fff}
+  fieldset{border:1px solid #d1d3d5;border-radius:6px;margin:16px 0;padding:12px}
+  legend{font-weight:bold;padding:0 6px}
+  label{display:block;padding:10px;border:1px solid #d1d3d5;border-radius:6px;margin:6px 0;cursor:pointer}
+  label:hover{background:#f2f3f4}
+  button{background:#00293d;color:#fff;border:0;border-radius:4px;padding:12px 28px;font-size:15px;cursor:pointer;margin-top:12px}
+  h2{margin-top:28px}
+  .oppsummering p{border-bottom:1px solid #d1d3d5;padding:6px 0}
+  dialog{border:1px solid #999;border-radius:8px;padding:24px;max-width:420px}
+  dialog h1{font-size:20px;margin-top:0}
+  .dag{margin:2px 0}
+</style>
+</head>
+<body>
+<div class="mockbanner">MOCK – testside for meldekort-automatikk. Ingenting sendes til Nav.</div>
+<main>
+  <h1>Meldekort for perioden<br>Uke 51 - 52<br>14.12.2026 - 27.12.2026</h1>
+  <ol class="steps">
+    <li id="stepind-1" class="active">1 Spørsmål</li>
+    <li id="stepind-2">2 Utfylling</li>
+    <li id="stepind-3">3 Bekreftelse</li>
+    <li id="stepind-4">4 Kvittering</li>
+  </ol>
+
+  <section id="steg1">
+    <fieldset>
+      <legend>Har du vært i arbeid de siste 14 dagene?</legend>
+      <label><input type="radio" name="q1" value="ja"> Ja, jeg har vært i arbeid de siste 14 dagene</label>
+      <label><input type="radio" name="q1" value="nei"> Nei, jeg har ikke vært i arbeid de siste 14 dagene</label>
+    </fieldset>
+    <fieldset>
+      <legend>Har du gjennomført avtalt aktivitet eller deltatt på kurs/utdanning?</legend>
+      <label><input type="radio" name="q2" value="ja"> Ja, jeg har gjennomført avtalt aktivitet eller deltatt på kurs/utdanning</label>
+      <label><input type="radio" name="q2" value="nei"> Nei, jeg har ikke gjennomført avtalt aktivitet eller deltatt på kurs/utdanning</label>
+    </fieldset>
+    <fieldset>
+      <legend>Har du vært forhindret fra å gjennomføre avtalt aktivitet fordi du har vært for syk?</legend>
+      <label><input type="radio" name="q3" value="ja"> Ja, jeg har vært forhindret fra å gjennomføre avtalt aktivitet fordi jeg har vært for syk</label>
+      <label><input type="radio" name="q3" value="nei"> Nei, jeg har ikke vært forhindret fra å gjennomføre avtalt aktivitet fordi jeg har vært for syk</label>
+    </fieldset>
+    <fieldset>
+      <legend>Har du hatt ferie eller fravær slik at du ikke har kunnet ta arbeid eller gjennomføre avtalt aktivitet?</legend>
+      <label><input type="radio" name="q4" value="ja"> Ja, jeg har hatt ferie eller fravær slik at jeg ikke har kunnet ta arbeid eller gjennomføre avtalt aktivitet</label>
+      <label><input type="radio" name="q4" value="nei"> Nei, jeg har ikke hatt ferie eller fravær slik at jeg ikke har kunnet ta arbeid eller gjennomføre avtalt aktivitet</label>
+    </fieldset>
+    <button id="neste1">Neste</button>
+  </section>
+
+  <section id="steg2" hidden>
+    <h2>Uke 51 (14.12.2026 - 20.12.2026)</h2>
+    <label class="dag"><input type="checkbox" id="checkbox-input-1"> Tiltak/kurs/utdanning Mandag 14.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-2"> Tiltak/kurs/utdanning Tirsdag 15.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-3"> Tiltak/kurs/utdanning Onsdag 16.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-4"> Tiltak/kurs/utdanning Torsdag 17.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-5"> Tiltak/kurs/utdanning Fredag 18.12.2026</label>
+    <h2>Uke 52 (21.12.2026 - 27.12.2026)</h2>
+    <label class="dag"><input type="checkbox" id="checkbox-input-6"> Tiltak/kurs/utdanning Mandag 21.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-7"> Tiltak/kurs/utdanning Tirsdag 22.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-8"> Tiltak/kurs/utdanning Onsdag 23.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-9"> Tiltak/kurs/utdanning Torsdag 24.12.2026</label>
+    <label class="dag"><input type="checkbox" id="checkbox-input-10"> Tiltak/kurs/utdanning Fredag 25.12.2026</label>
+    <button id="neste2">Neste</button>
+  </section>
+
+  <section id="steg3" hidden>
+    <h2>Bekreftelse</h2>
+    <div class="oppsummering" id="oppsummering"></div>
+    <label><input type="checkbox" id="checkbox-input-bekreft"> Jeg bekrefter at jeg har lest og forstått veiledningstekstene.</label>
+    <button id="send">Send</button>
+  </section>
+
+  <section id="steg4" hidden>
+    <h1>Kvittering</h1>
+    <p>Kvittering for at meldekortet er sendt</p>
+    <p>Meldekortet er mottatt av Nav <span id="mottatt"></span></p>
+    <p>Neste meldekort kan sendes inn fra 29.12.2026</p>
+  </section>
+</main>
+
+<dialog id="logout-dialog">
+  <h1>Du blir snart logget ut automatisk</h1>
+  <p>Vil du fortsatt være innlogget?</p>
+  <button id="logout-ja">Ja</button>
+  <button id="logout-nei">Nei</button>
+</dialog>
+
+<script>
+  const svar = {};
+  function visSteg(n) {
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('steg' + i).hidden = (i !== n);
+      const ind = document.getElementById('stepind-' + i);
+      ind.classList.toggle('active', i === n);
+    }
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('neste1').addEventListener('click', () => {
+    const fs = document.querySelectorAll('#steg1 fieldset');
+    for (const f of fs) {
+      if (!f.querySelector('input:checked')) {
+        alert('Du må svare på: ' + f.querySelector('legend').innerText);
+        return;
+      }
+    }
+    visSteg(2);
+  });
+  document.getElementById('neste2').addEventListener('click', () => {
+    const div = document.getElementById('oppsummering');
+    let html = '';
+    document.querySelectorAll('#steg1 fieldset').forEach(f => {
+      const q = f.querySelector('legend').innerText;
+      const a = f.querySelector('input:checked').closest('label').innerText.trim();
+      html += '<p><strong>' + q + '</strong><br>' + a + '</p>';
+    });
+    document.querySelectorAll('#steg2 h2').forEach(h => { html += '<p><strong>' + h.innerText + '</strong></p>'; });
+    document.querySelectorAll('#steg2 input:checked').forEach(cb => {
+      html += '<p>' + cb.closest('label').innerText.replace('Tiltak/kurs/utdanning ', '').trim() + ': Tiltak/kurs/utdanning</p>';
+    });
+    div.innerHTML = html;
+    visSteg(3);
+  });
+  document.getElementById('send').addEventListener('click', () => {
+    if (!document.getElementById('checkbox-input-bekreft').checked) {
+      alert('Du må bekrefte at du har lest veiledningstekstene.');
+      return;
+    }
+    document.getElementById('mottatt').innerText =
+      new Date().toLocaleDateString('nb-NO') + ' (klokken ' + new Date().toLocaleTimeString('nb-NO', {hour: '2-digit', minute: '2-digit'}) + ' CET)';
+    visSteg(4);
+  });
+  // Simulerer Navs automatiske utloggingsvarsel etter 100 sekunder
+  setTimeout(() => {
+    document.getElementById('logout-dialog').showModal();
+  }, 100000);
+  document.getElementById('logout-ja').addEventListener('click', () => document.getElementById('logout-dialog').close());
+  document.getElementById('logout-nei').addEventListener('click', () => document.getElementById('logout-dialog').close());
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Bekreftelse arbeidssøkerregisteret – MOCK</title>
+<style>
+  body{font-family:sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#26292e}
+  .mockbanner{background:#ffdf00;padding:8px 16px;font-weight:bold;margin:-16px -16px 16px}
+  fieldset{border:1px solid #d1d3d5;border-radius:6px;margin:16px 0;padding:12px}
+  legend{font-weight:bold;padding:0 6px}
+  label{display:block;padding:10px;border:1px solid #d1d3d5;border-radius:6px;margin:6px 0;cursor:pointer}
+  button{background:#00293d;color:#fff;border:0;border-radius:4px;padding:12px 28px;font-size:15px;cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="mockbanner">MOCK – testside. Ingenting sendes til Nav.</div>
+<main>
+  <h1>Bekreft at du vil være registrert som arbeidssøker</h1>
+  <section id="skjema">
+    <fieldset>
+      <legend>Har du vært i arbeid i perioden 14. desember - 27. desember?</legend>
+      <label><input type="radio" name="q1" value="ja"> Ja</label>
+      <label><input type="radio" name="q1" value="nei"> Nei</label>
+    </fieldset>
+    <fieldset>
+      <legend>Vil du fortsatt være registrert som arbeidssøker?</legend>
+      <label><input type="radio" name="q2" value="ja"> Ja</label>
+      <label><input type="radio" name="q2" value="nei"> Nei</label>
+    </fieldset>
+    <button id="sendinn">Send inn</button>
+    <button id="avbryt">Avbryt</button>
+  </section>
+  <section id="kvittering" hidden>
+    <h1>Du har bekreftet at du fortsatt vil være registrert som arbeidssøker</h1>
+    <p>Suksess:</p>
+    <p>Vi har registrert svaret ditt</p>
+    <p>Du har bekreftet status som arbeidssøker hos Nav</p>
+  </section>
+</main>
+<script>
+  document.getElementById('sendinn').addEventListener('click', () => {
+    const fs = document.querySelectorAll('fieldset');
+    for (const f of fs) {
+      if (!f.querySelector('input:checked')) {
+        alert('Du må svare på: ' + f.querySelector('legend').innerText);
+        return;
+      }
+    }
+    document.getElementById('skjema').hidden = true;
+    document.getElementById('kvittering').hidden = false;
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>

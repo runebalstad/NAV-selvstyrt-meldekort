@@ -1,0 +1,5 @@
+# Kjøretids-state – holdes lokalt, commites ikke
+next-due
+check.log
+mock-server.pid
+__pycache__/

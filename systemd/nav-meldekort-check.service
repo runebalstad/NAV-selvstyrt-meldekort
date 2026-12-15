@@ -1,0 +1,6 @@
+[Unit]
+Description=Daglig sjekk av NAV-meldekort-frist
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nav-meldekort-check.sh
