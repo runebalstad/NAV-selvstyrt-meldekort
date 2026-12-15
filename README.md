@@ -90,13 +90,15 @@ echo "$(date +%F)" > ~/.local/state/nav-meldekort/next-due   # midlertidig, for 
 
 Agenten skriver neste frist dit automatisk etter hver innsending.
 
-**3. (Valgfritt) telefon-åpning.** Eksporter enhets-ID-en din i `~/.bashrc`/`~/.zshrc`:
+**3. (Valgfritt) telefon-åpning.** Skriptene leser en valgfri konfigfil som fungerer både for systemd-timeren og manuelle kjøringer (systemd arver ikke `~/.zshrc`/`~/.bashrc`):
 
-```bash
-export KDECONNECT_DEVICE_ID="<id fra: kdeconnect-cli -l>"
+```conf
+# ~/.local/state/nav-meldekort/env
+KDECONNECT_DEVICE_ID=<id fra: kdeconnect-cli -l>
+NTFY_TOPIC=<topic>   # iOS/Android via ntfy-appen; selvhostet server: NTFY_SERVER=<url>
 ```
 
-Er den tom hopper fire-skriptet bare over telefon-delen.
+Filplasseringen kan overstyres med `NAV_MELDEKORT_CONFIG`. Er variablene tomme, hopper fire-skriptet bare over telefon-delen.
 
 ## Daglig drift
 
@@ -142,10 +144,23 @@ Test-versjonen har egen state-katalog (`~/.local/state/nav-meldekort/test/`), s�
 
 ## Tilpasning
 
-- **Endre standard-svar:** rediger ` Standardsvarene`-delen i `~/.local/state/nav-meldekort/AGENT_PROMPT.md`. Agenten leser den ved hver kjøring.
-- **Endre sjekktidspunkt:** rediger `OnCalendar` i `nav-meldekort-check.timer` og kjør `systemctl --user daemon-reload`.
+- **Endre standard-svar:** rediger `Standardsvarene`-delen i `~/.local/state/nav-meldekort/AGENT_PROMPT.md`. Agenten leser den ved hver kjøring.
+- **Endre sjekktidspunkt:** kjør `systemctl --user edit nav-meldekort-check.timer` og endre `OnCalendar` i drop-in-filen (den overlever oppdateringer av repoet), etterfulgt av `systemctl --user daemon-reload`.
 - **Annen agent/terminal:** skriptene detekterer pi, Claude Code, Codex, OpenCode og Gemini automatisk; vil du styre det selv, sett `NAV_MELDEKORT_AGENT_CMD` (f.eks. `"claude"` eller `"pi --model x"`) og evt. `NAV_MELDEKORT_TERMINAL` (kitty, alacritty, foot, gnome-terminal, konsole, xterm).
-- **Miljøvariabler:** `NAV_MELDEKORT_STATE_DIR`, `NAV_MELDEKORT_AGENT_CMD`, `NAV_MELDEKORT_TERMINAL`, `NAV_MELDEKORT_URL`, `NAV_MELDEKORT_FIRE`, `KDECONNECT_DEVICE_ID`, `NTFY_TOPIC`, `NTFY_SERVER`, `NAV_MELDEKORT_TEST_URL` – se toppen av skriptene.
+- **Miljøvariabler:** `NAV_MELDEKORT_STATE_DIR`, `NAV_MELDEKORT_CONFIG` (konfigfil), `NAV_MELDEKORT_AGENT_CMD` (tving agent, f.eks. `claude` eller `pi --model x`), `NAV_MELDEKORT_TERMINAL`, `NAV_MELDEKORT_PROMPT_EXTRA`, `NAV_MELDEKORT_URL`, `NAV_MELDEKORT_FIRE`, `KDECONNECT_DEVICE_ID`, `NTFY_TOPIC`, `NTFY_SERVER`, `NAV_MELDEKORT_TEST_URL` – se toppen av skriptene.
+
+## Avinstallering
+
+Kjør `./uninstall.sh` fra repoet – den deaktiverer timeren og fjerner skript og systemd-enheter. State-filer (inkludert eventuell konfigfil `env` med telefon-variabler) beholdes som standard; kjør `./uninstall.sh --purge` for å slette også `~/.local/state/nav-meldekort/`.
+
+Vil du gjøre det manuelt:
+
+```bash
+systemctl --user disable --now nav-meldekort-check.timer
+rm ~/.local/bin/nav-meldekort-{agent,check,fire}.sh
+rm ~/.config/systemd/user/nav-meldekort-check.{service,timer}
+systemctl --user daemon-reload
+```
 
 ## Sikkerhet
 

@@ -30,10 +30,17 @@ install_kdeconnect_hint() {
 
 mkdir -p "$HOME/.local/bin" "$HOME/.local/state/nav-meldekort" "$HOME/.config/systemd/user"
 
+# Ta sikkerhetskopi før en eksisterende, tilpasset prompt overskrives
+PROMPT_DEST="$HOME/.local/state/nav-meldekort/AGENT_PROMPT.md"
+if [ -f "$PROMPT_DEST" ]; then
+  cp "$PROMPT_DEST" "$PROMPT_DEST.bak"
+  echo "Din tilpassede AGENT_PROMPT.md er sikkerhetskopiert til AGENT_PROMPT.md.bak før oppdatering."
+fi
+
 install -m 755 "$SRC/bin/nav-meldekort-agent.sh" "$HOME/.local/bin/"
 install -m 755 "$SRC/bin/nav-meldekort-check.sh" "$HOME/.local/bin/"
 install -m 755 "$SRC/bin/nav-meldekort-fire.sh" "$HOME/.local/bin/"
-install -m 644 "$SRC/agent/AGENT_PROMPT.md" "$HOME/.local/state/nav-meldekort/AGENT_PROMPT.md"
+install -m 644 "$SRC/agent/AGENT_PROMPT.md" "$PROMPT_DEST"
 install -m 644 "$SRC/systemd/nav-meldekort-check.service" "$HOME/.config/systemd/user/"
 install -m 644 "$SRC/systemd/nav-meldekort-check.timer" "$HOME/.config/systemd/user/"
 
@@ -70,8 +77,11 @@ echo "Neste steg:"
 echo "  1. Sett dine standard-svar i ~/.local/state/nav-meldekort/AGENT_PROMPT.md"
 echo "  2. Sett første frist: echo \"$(date +%F)\" > ~/.local/state/nav-meldekort/next-due"
 echo "     (eller send inn meldekortet én gang og la agenten skrive datoen fra kvitteringen)"
-echo "  3. Valgfritt – meldekort-siden på telefonen automatisk:"
-echo "     Android:     export KDECONNECT_DEVICE_ID=<id fra: kdeconnect-cli -l>"
-echo "     iOS/Android: installer ntfy-appen, abonner på et tilfeldig topic-navn,"
-echo "                  og eksporter NTFY_TOPIC=<topic>  (selvhostet: NTFY_SERVER=<url>)"
-echo "  4. Test flyten mot mocken først: se test/ i repoet"
+echo "  3. Valgfritt – meldekort-siden på telefonen automatisk: skriptene leser en konfigfil"
+echo "     som fungerer både for systemd-timeren og manuelle kjøringer:"
+echo "       ~/.local/state/nav-meldekort/env  med linjer som:"
+echo "         KDECONNECT_DEVICE_ID=<id fra: kdeconnect-cli -l>"
+echo "         NTFY_TOPIC=<topic>   # iOS/Android via ntfy-appen; selvhostet: NTFY_SERVER=<url>"
+echo "  4. Skal timeren kjøre på et annet tidspunkt enn 09:00? Bruk drop-in override som"
+echo "     overlever oppdateringer:  systemctl --user edit nav-meldekort-check.timer"
+echo "  5. Test flyten mot mocken først: se test/ i repoet"

@@ -15,7 +15,7 @@ Eksempler på atferd som skaper et positivt miljø:
 - Vise empati og vennlighet overfor andre
 - Vise respekt for ulike meninger, synspunkter og erfaringer
 - Gi og ta imot konstruktiv tilbakemelding på en god måte
-- Ta ansvar og be om ursakt når vi rammer andre, og lære av erfaringen
+- Ta ansvar og be om unnskyldning når vi rammer andre, og lære av erfaringen
 - Fokusere på det som er best for hele miljøet, ikke bare for oss selv
 
 Uakseptabel atferd:
@@ -32,7 +32,7 @@ Disse samhandlingsreglene gjelder for alle prosjektområder, og gjelder også n�
 
 ## Håndheving
 
-Hendelser med mislighet, chikane eller annen uakseptabel atferd kan rapportes privat til vedlikeholderen (@ballrune), for eksempel via «Report a vulnerability» under Security-fanen, som kun ses av vedlikeholderen. Alle klager vurderes raskt og rettferdig.
+Hendelser med mislighet, chikane eller annen uakseptabel atferd kan rapporteres privat til vedlikeholderen (@ballrune), for eksempel via «Report a vulnerability» under Security-fanen, som kun ses av vedlikeholderen. Alle klager vurderes raskt og rettferdig.
 
 Alle vedlikeholdere er forpliktet til å respektere rapportørers privatliv og sikkerhet.
 

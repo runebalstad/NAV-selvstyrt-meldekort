@@ -6,7 +6,7 @@ Dette repoet inneholder lite tredjepartsmateriale, men bygger på og henviser ti
 
 | Komponent | Kilde | Lisens | Brukes i |
 | --- | --- | --- | --- |
-| Contributor Covenant, versjon 2.1 | [contributor-covenant.org](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `CODE_OF_CONDUCT.MD` er tilpasset denne |
+| Contributor Covenant, versjon 2.1 | [contributor-covenant.org](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `CODE_OF_CONDUCT.md` er tilpasset denne |
 
 ## Eksterne verktøy og tjenester (brukes, ikke inkludert)
 

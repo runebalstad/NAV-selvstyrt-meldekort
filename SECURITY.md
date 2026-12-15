@@ -2,11 +2,11 @@
 
 ## Støttede versjoner
 
-Dette er et personlig prosjekt uten utgitte versjoner. Sikkerhetsfiksene lander direkte på `master`:
+Sikkerhetsfiksene lander direkte på `master`:
 
 | Versjon | Støttes |
 | --- | --- |
-| `master` | ✅ |
+| 0.1.x | ✅ |
 
 ## Rapportere et sikkerhetsproblem
 
@@ -14,7 +14,7 @@ Bruk «Report a vulnerability» under **Security**-fanen på GitHub (privat rapp
 
 Du får svar innen et par dager. Dette er et hobbyprosjekt vedlikeholdt på fritiden; kritiske funn fikses så raskt det lar seg gjøre, andre etter hvert.
 
-## Hva som regles som sikkerhetsproblem
+## Hva som regnes som sikkerhetsproblem
 
 - Flyt som lar agenten sende inn meldekort/bekreftelse **uten** brukerens eksplisitte godkjenning («Send inn?»-porten)
 - Personlige opplysninger (navn, enhets-ID, IP-adresser, ytelser) som lekket inn i repoet

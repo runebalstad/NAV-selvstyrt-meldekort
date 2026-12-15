@@ -9,9 +9,14 @@ TEST_URL="${NAV_MELDEKORT_TEST_URL:-http://127.0.0.1:8765/meldekort.html}"
 TITLE="TEST: Nav-meldekort-automatikk"
 BODY="Dette er en test mot en lokal mock-side. Agenten starter nå."
 
-# 1) Skrivebordsvarsel med klikkbar handling der det støttes
+# Valgfri konfigfil for test-miljøet
+CONFIG_FILE="${NAV_MELDEKORT_TEST_CONFIG:-$DIR/env}"
+# shellcheck disable=SC1090
+[ -f "$CONFIG_FILE" ] && . "$CONFIG_FILE"
+
+# 1) Skrivebordsvarsel. Test-agenten startes alltid nedenfor, så ingen klikkbar handling her.
 if command -v omarchy >/dev/null 2>&1; then
-  omarchy notification send -g 󰢌 -u normal "$TITLE" "$BODY" --action "Start test-agent" "$TEST_AGENT" >/dev/null 2>&1 || true
+  omarchy notification send -g 󰢌 -u normal "$TITLE" "$BODY" >/dev/null 2>&1 || true
 elif command -v notify-send >/dev/null 2>&1; then
   notify-send -a nav-meldekort -u normal "$TITLE" "$BODY" >/dev/null 2>&1 || true
 fi
@@ -25,7 +30,8 @@ fi
 #    iOS og Android: ntfy-varsling med klikkbart link
 if [ -n "${NTFY_TOPIC:-}" ] && command -v curl >/dev/null 2>&1; then
   NTFY_SERVER="${NTFY_SERVER:-https://ntfy.sh}"
-  curl -fsS -X POST "$NTFY_SERVER" \
+  # ntfy publiseres til <server>/<topic>
+  curl -fsS -X POST "${NTFY_SERVER%/}/$NTFY_TOPIC" \
     -H "Title: $TITLE" \
     -H "Click: $TEST_URL" \
     -H "Tags: test_tube" \

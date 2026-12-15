@@ -31,10 +31,10 @@ Radioknapper velges innenfor hver `fieldset` (match på legend-tekst), klikk på
 5. **Utloggingsvarsel:** hvis en dialog «Du blir snart logget ut automatisk / Vil du fortsatt være innlogget?» dukker opp, trykk «Ja»-knappen i den umiddelbart. Sjekk for denne dialogen regelmessig (h1 kan vise teksten).
 6. Steg 2: huk ikke av noen dager (standardsvaret på aktivitet er Nei), verifiser at 0 er avkrysset, trykk «Neste».
 7. Steg 3 (Bekreftelse): huk av «Jeg bekrefter at jeg har lest og forstått veiledningstekstene». Vis brukeren oppsummeringen og **spør «Send inn?» og vent på ja** før du trykker «Send». (Hvis brukeren i prompten fikk beskjed om sykdom/arbeid/ferie denne perioden, endre svarene deretter og spør hva som gjaldt hvilke dager.)
-8. Etter innsending vises kvittering. Finn teksten «Neste meldekort kan sendes inn fra DD.MM.YYYY», konverter til `YYYY-MM-DD` og skriv den til `~/.local/state/nav-meldekort/next-due` (bruk write-verktøyet eller bash). Bekreft alltid til brukeren (dato mottatt + neste frist).
-9. Åpne skjema 2 i samme fane med `page.goto('https://www.nav.no/arbeidssoekerregisteret/bekreftelse')`, fyll inn Nei/Ja som over, trykk «Send inn», og verifiser h1 «Du har bekreftet at du fortsatt vil være registrert som arbeidssøker».
+8. Etter innsending vises kvittering. Finn teksten «Neste meldekort kan sendes inn fra DD.MM.YYYY», konverter til `YYYY-MM-DD` og skriv den til `~/.local/state/nav-meldekort/next-due` (bruk write-verktøyet eller bash). **Valider datoen før du skriver:** formatet må være `YYYY-MM-DD` og datoen må ligge i fremtiden – er den i fortiden eller feilformatert, les kvitteringen på nytt og spør meg i stedet for å gjette. Bekreft alltid til brukeren (dato mottatt + neste frist).
+9. Åpne skjema 2 i samme fane med `page.goto('https://www.nav.no/arbeidssoekerregisteret/bekreftelse')`, fyll inn Nei/Ja som over, **vis brukeren svarene og spør om godkjenning, og vent på ja** før du trykker «Send inn». Verifiser deretter h1 «Du har bekreftet at du fortsatt vil være registrert som arbeidssøker».
 10. Avslutt med en kort oppsummering: hva som ble sendt, mottatt-dato, neste meldekort-dato.
 
 ## Etter gjennomført run
 
-Valgfri bekreftelse til telefonen: `kdeconnect-cli -n <enhetsnavn> --share "Meldekort sendt inn ✅"` – ignoreres hvis enheten ikke er tilgjengelig (`|| true`).
+Valgfri bekreftelse til telefonen (krever at `KDECONNECT_DEVICE_ID` er satt): `kdeconnect-cli -d "$KDECONNECT_DEVICE_ID" --share "Meldekort sendt inn ✅"` – ignoreres hvis variabelen er tom eller enheten ikke er tilgjengelig (`|| true`).

@@ -30,7 +30,7 @@ Arbeidssøkerbekreftelsen: «Har du vært i arbeid i perioden …?» → **Nei**
 5. **Utloggingsvarsel:** dukker en dialog opp om at du blir logget ut automatisk («Vil du fortsatt være innlogget?»), trykk «Ja» i den umiddelbart – og sjekk for den jevnlig underveis.
 6. Steg 2 (dagsutfylling): huk ingen dager av (standardsvaret på aktivitet er Nei), verifiser at 0 er avkrysset, trykk «Neste».
 7. Steg 3 (Bekreftelse): huk av «Jeg bekrefter at jeg har lest og forstått veiledningstekstene». Vis meg en oppsummering av svarene og **spør «Send inn?» – og vent på et eksplisitt ja fra meg** før du trykker «Send». Du sender aldri noe uten min godkjenning.
-8. Kvitteringen viser «Neste meldekort kan sendes inn fra DD.MM.YYYY». Konverter til `YYYY-MM-DD` og oppgi datoen til meg som neste frist.
+8. Kvitteringen viser «Neste meldekort kan sendes inn fra DD.MM.YYYY». Konverter til `YYYY-MM-DD` og oppgi datoen til meg som neste frist. **Valider først:** formatet må være `YYYY-MM-DD` og datoen må ligge i fremtiden – er den i fortiden eller feilformatert, les kvitteringen på nytt og spør meg i stedet for å gjette.
 9. Åpne «https://www.nav.no/arbeidssoekerregisteret/bekreftelse» i samme fane. Svar Nei på arbeidsspørsmålet og Ja på fortsatt-registrert-spørsmålet (radioknappene velges innenfor hver `fieldset`, klikk på labelen). Vis meg svarene og **spør om godkjenning** før du trykker «Send inn». Verifiser deretter overskriften «Du har bekreftet at du fortsatt vil være registrert som arbeidssøker».
 10. Avslutt med en kort oppsummering: hva som ble sendt, dato mottatt og neste meldekort-frist.
 
