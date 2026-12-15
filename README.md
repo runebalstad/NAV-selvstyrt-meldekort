@@ -36,7 +36,7 @@ pi-agent                   styrer Chrome via mcp__browse:
 ## Krav
 
 - Linux (laget på [Omarchy](https://omarchy.org), men skriptene fungerer på enhver systemd-distro: de detekterer selv hvilke verktøy som finnes – omarchy → generiske alternativer – og `install.sh` gir pakketips tilpasset distroen)
-- En kodeagent som kan styre nettleseren din via [browse](https://github.com/anomalyco/browse)-MCP: [pi](https://github.com/earendil-works/pi), Claude Code, Codex, OpenCode eller Cursor. Oppstartsskriptet detekterer agenten automatisk; tving en egen med `NAV_MELDEKORT_AGENT_CMD`.
+- En kodeagent som kan styre nettleseren din via [browse](https://github.com/anomalyco/browse)-MCP: [pi](https://github.com/earendil-works/pi), [Claude Code](https://github.com/anthropics/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/anomalyco/opencode) eller [Cursor](https://cursor.com). Oppstartsskriptet detekterer agenten automatisk; tving en egen med `NAV_MELDEKORT_AGENT_CMD`.
 
   Den medfølgende prompten er skrevet for pi – trenger du da:
 
