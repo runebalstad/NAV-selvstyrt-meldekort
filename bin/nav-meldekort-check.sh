@@ -6,7 +6,15 @@ STATE_DIR="${NAV_MELDEKORT_STATE_DIR:-$HOME/.local/state/nav-meldekort}"
 DUE_FILE="$STATE_DIR/next-due"
 LOG="$STATE_DIR/check.log"
 
-echo "$(date '+%Y-%m-%d %H:%M:%S') check" >>"$LOG"
+# Distro-navn for loggen (ren informasjon; selve logikken er distro-uavhengig)
+DISTRO="ukjent"
+if [ -r /etc/os-release ]; then
+  # shellcheck disable=SC1091
+  . /etc/os-release
+  DISTRO="${PRETTY_NAME:-${ID:-ukjent}}"
+fi
+
+echo "$(date '+%Y-%m-%d %H:%M:%S') check ($DISTRO)" >>"$LOG"
 
 [ -f "$DUE_FILE" ] || exit 0
 due=$(tr -d '[:space:]' <"$DUE_FILE")

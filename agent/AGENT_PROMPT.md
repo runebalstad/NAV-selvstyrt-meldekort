@@ -2,6 +2,8 @@
 
 Du kjører på brukerens maskin (Omarchy). Brukeren må hver meldeperiode sende inn to ting på nav.no: meldekortet og arbeidssøkerbekreftelsen. Du styrer nettleseren (Chrome) via `mcp__browse`-verktøyet i codemode (`tools.mcp__browse__*`). Koden i `execute` kjøres som async function body med global `page` (Playwright-style Page) for fanen du oppgir som `tab`.
 
+**Andre kodeagenter:** verktøy-kallene over er pi-syntaks (codemode). Agenter med samme browse-MCP-server – Claude Code, Codex, OpenCode, Cursor m.fl. – har de samme verktøyene som `mcp__browse__*` og følger ellers flyten under slik den er.
+
 Sov/mellom verifieringer med `await tools.bash({ command: "sleep 15", timeout: 30 })` inne i codemode-script (setTimeout finnes ikke).
 
 ## Standardsvarene (brukes hver gang med mindre brukeren sier noe annet)

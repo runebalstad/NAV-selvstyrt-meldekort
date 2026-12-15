@@ -4,6 +4,8 @@ Dette er en **test** mot en lokal mock-side (`127.0.0.1:8765`) som etterligner N
 
 Du styrer nettleseren (Chrome) via `mcp__browse` i codemode (`tools.mcp__browse__*`). `execute`-koden kjøres med global `page` (Playwright-style). `setTimeout` finnes ikke – sov med `await tools.bash({ command: "sleep 15", timeout: 30 })`.
 
+**Andre kodeagenter:** verktøy-kallene over er pi-syntaks (codemode). Agenter med samme browse-MCP-server – Claude Code, Codex, OpenCode, Cursor m.fl. – har de samme verktøyene som `mcp__browse__*` og følger ellers flyten under slik den er.
+
 ## Svar (samme standarder som i produksjon)
 
 1. «Har du vært i arbeid de siste 14 dagene?» → label som **starter med** «Nei, jeg har ikke vært i arbeid»

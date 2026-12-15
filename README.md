@@ -35,28 +35,25 @@ pi-agent                   styrer Chrome via mcp__browse:
 
 ## Krav
 
-- Linux (laget på [Omarchy](https://omarchy.org), se tilpasning nedenfor)
-- [pi coding agent](https://github.com/earendil-works/pi) – krever Node.js 22.19 eller nyere:
+- Linux (laget på [Omarchy](https://omarchy.org), men skriptene fungerer på enhver systemd-distro: de detekterer selv hvilke verktøy som finnes – omarchy → generiske alternativer – og `install.sh` gir pakketips tilpasset distroen)
+- En kodeagent som kan styre nettleseren din via [browse](https://github.com/anomalyco/browse)-MCP: [pi](https://github.com/earendil-works/pi), Claude Code, Codex, OpenCode eller Cursor. Oppstartsskriptet detekterer agenten automatisk; tving en egen med `NAV_MELDEKORT_AGENT_CMD`.
+
+  Den medfølgende prompten er skrevet for pi – trenger du da:
 
   ```bash
-  curl -fsSL https://pi.dev/install.sh | sh
-  ```
-
-  (Alternativt: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`)
-
-- [browse](https://github.com/anomalyco/browse) – nettleserstyring av din egen Chrome via `mcp__browse`-verktøyene:
-
-  ```bash
-  curl -fsSL https://opencode.ai/browse/install | bash
+  curl -fsSL https://pi.dev/install.sh | sh                # pi (krever Node.js 22.19+)
+  curl -fsSL https://opencode.ai/browse/install | bash     # browse-MCP + Chrome-utvidelse
   ```
 
   Installeren registrerer `mcp__browse` i `~/.pi/agent/mcp.json` og leder deg gjennom Chrome-utvidelsen og parkoblingen. Du bruker din egen Chrome-profil, så innlogginger og utvidelser er allerede på plass – slik kan agenten låse BankID-innloggingen over til deg.
 
 - Chrome/Chromium
 - `systemd` (user units)
-- Valgfritt: `kdeconnect-cli` for å åpne meldekort-siden på telefonen automatisk
+- Valgfritt – meldekort-siden åpnes automatisk på telefonen:
+  - **Android:** [KDE Connect](https://kdeconnect.kde.org/) – `export KDECONNECT_DEVICE_ID=<id fra: kdeconnect-cli -l>`
+  - **iOS og Android:** [ntfy](https://ntfy.sh)-appen – abonner på et tilfeldig topic-navn og `export NTFY_TOPIC=<topic>`; trykk på varselet åpner meldekort-siden (selvhostet server: `NTFY_SERVER=<url>`)
 
-Omarchy-spesifikt: `omarchy agent prompt` (åpner terminalvindu med agenten) og `omarchy notification send` (varsel med klikkbar handling). Kjører du noe annet, bytt til f.eks. `notify-send` og din egen måte å starte agenten på – se kommentarene i skriptene.
+På Omarchy brukes `omarchy agent prompt` og `omarchy notification send` automatisk. Uten Omarchy velger skriptene selv en terminal (kitty/alacritty/foot/gnome-terminal/konsole/xterm) og `notify-send` for varselet – ingen endringer nødvendig.
 
 ## Kom i gang
 
@@ -147,11 +144,12 @@ Test-versjonen har egen state-katalog (`~/.local/state/nav-meldekort/test/`), s�
 
 - **Endre standard-svar:** rediger ` Standardsvarene`-delen i `~/.local/state/nav-meldekort/AGENT_PROMPT.md`. Agenten leser den ved hver kjøring.
 - **Endre sjekktidspunkt:** rediger `OnCalendar` i `nav-meldekort-check.timer` og kjør `systemctl --user daemon-reload`.
-- **Annen agent/terminal:** bytt `omarchy agent prompt` i `bin/nav-meldekort-agent.sh` mot måten du starter pi (eller en annen agent) med prompten din på.
-- **Miljøvariabler:** `NAV_MELDEKORT_STATE_DIR`, `KDECONNECT_DEVICE_ID`, `NAV_MELDEKORT_TEST_URL` – se toppen av skriptene.
+- **Annen agent/terminal:** skriptene detekterer pi, Claude Code, Codex, OpenCode og Gemini automatisk; vil du styre det selv, sett `NAV_MELDEKORT_AGENT_CMD` (f.eks. `"claude"` eller `"pi --model x"`) og evt. `NAV_MELDEKORT_TERMINAL` (kitty, alacritty, foot, gnome-terminal, konsole, xterm).
+- **Miljøvariabler:** `NAV_MELDEKORT_STATE_DIR`, `NAV_MELDEKORT_AGENT_CMD`, `NAV_MELDEKORT_TERMINAL`, `NAV_MELDEKORT_URL`, `NAV_MELDEKORT_FIRE`, `KDECONNECT_DEVICE_ID`, `NTFY_TOPIC`, `NTFY_SERVER`, `NAV_MELDEKORT_TEST_URL` – se toppen av skriptene.
 
 ## Sikkerhet
 
 - Ingen passord eller økter lagres. BankID-innloggingen gjør du selv i din egen Chrome.
 - Agenten sender aldri noe uten at du har svart ja på «Send inn?»-spørsmålet.
 - Alt kjører lokalt: state-filer, logger og mock-server er bare på din maskin.
+- ntfy-varsler er lesbare for alle som kjenner topic-navnet – velg et tilfeldig navn, eller self-host med `NTFY_SERVER`.

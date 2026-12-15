@@ -2,6 +2,18 @@
 
 Alle nevneverdige endringer i prosjektet dokumenteres i denne filen.
 
+## Uutgitt
+
+### Lagt til
+
+- Agent-deteksjon: oppstartsskriptet finner pi, Claude Code, Codex, OpenCode eller Gemini automatisk; egen agent tvinges med `NAV_MELDEKORT_AGENT_CMD`, terminal med `NAV_MELDEKORT_TERMINAL`
+- Meldekort-siden kan åpnes automatisk på telefonen: Android via KDE Connect (`KDECONNECT_DEVICE_ID`) og iOS/Android via ntfy med klikkbart link (`NTFY_TOPIC`, selvhostet server via `NTFY_SERVER`)
+
+### Endret
+
+- Skriptene er distro-uavhengige: omarchy-verktøy brukes når de finnes, ellers generiske alternativer (notify-send); `install.sh` detekterer distro fra `/etc/os-release` og gir pakketips (Arch, Debian, Fedora, openSUSE)
+- `check.log` inkluderer distro-navnet i hver linje
+
 ## 0.1.0 – 2026-12-15
 
 Første publiserte versjon.
