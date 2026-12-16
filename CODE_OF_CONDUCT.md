@@ -32,7 +32,7 @@ Disse samhandlingsreglene gjelder for alle prosjektområder, og gjelder også n�
 
 ## Håndheving
 
-Hendelser med mislighet, chikane eller annen uakseptabel atferd kan rapporteres privat til vedlikeholderen (@ballrune), for eksempel via «Report a vulnerability» under Security-fanen, som kun ses av vedlikeholderen. Alle klager vurderes raskt og rettferdig.
+Hendelser med mislighet, chikane eller annen uakseptabel atferd kan rapporteres privat til vedlikeholderen (@runebalstad), for eksempel via «Report a vulnerability» under Security-fanen, som kun ses av vedlikeholderen. Alle klager vurderes raskt og rettferdig.
 
 Alle vedlikeholdere er forpliktet til å respektere rapportørers privatliv og sikkerhet.
 

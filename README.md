@@ -58,7 +58,7 @@ På Omarchy brukes `omarchy agent prompt` og `omarchy notification send` automat
 ## Kom i gang
 
 ```bash
-git clone https://github.com/ballrune/NAV-selvstyrt-meldekort.git
+git clone https://github.com/runebalstad/NAV-selvstyrt-meldekort.git
 cd NAV-selvstyrt-meldekort
 ./install.sh
 ```
