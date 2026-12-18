@@ -9,14 +9,19 @@ Alle nevneverdige endringer i prosjektet dokumenteres i denne filen.
 - Agent-deteksjon: oppstartsskriptet finner pi, Claude Code, Codex, OpenCode eller Gemini automatisk; egen agent tvinges med `NAV_MELDEKORT_AGENT_CMD`, terminal med `NAV_MELDEKORT_TERMINAL`
 - Meldekort-siden kan åpnes automatisk på telefonen: Android via KDE Connect (`KDECONNECT_DEVICE_ID`) og iOS/Android via ntfy med klikkbart link (`NTFY_TOPIC`, selvhostet server via `NTFY_SERVER`)
 - `uninstall.sh` for ren avinstallering (`--purge` fjerner også state-filer og environment.d-fil)
+- `check.sh` advarer i loggen hvis konfigfilen `env` har for åpne filrettigheter (bør være 600 – den kan inneholde enhets-ID og topic-navn)
 
 ### Endret
 
 - Skriptene er distro-uavhengige: omarchy-verktøy brukes når de finnes, ellers generiske alternativer (notify-send); `install.sh` detekterer distro fra `/etc/os-release` og gir pakketips (Arch, Debian, Fedora, openSUSE)
 - `check.log` inkluderer distro-navnet i hver linje
+- `check.sh` trimmer `check.log` til de siste 200 linjene, så den ikke vokser uendelig
+- `install.sh` lager tidsstemplet sikkerhetskopi av din tilpassede `AGENT_PROMPT.md`, så ingen versjon overskrives ved gjentatte installasjoner
 
 ### Fikset
 
+- **Agenten ble drept av systemd når timeren fyrt den av**: `fire.sh` starter agenten med `nohup` og avslutter, men oneshot-serviceens standard cgroup-opprydding terminerte den nystartede agenten – `KillMode=process` i `nav-meldekort-check.service` lar agenten leve videre
+- **Mock-serveren lyttet på alle nettverkskort** (`python3 -m http.server` binder til 0.0.0.0 som standard) og eksponerte `test/`-katalogen for LAN-et – binder nå eksplisitt til `127.0.0.1`
 - **ntfy-varsling postet til server-roten uten topic** – kallet feiler stille (skjult av `|| true`); endepunktet er nå `<server>/<topic>`
 - **Dobbelt oppstart av agenten** låses nå med `flock` på `agent.lock`, og varsel-handlingen (som startet en andre instans) er fjernet – agenten startes kun automatisk
 - **Godkjenningsport på arbeidssøkerbekreftelsen** manglet i `agent/AGENT_PROMPT.md` og `test/AGENT_PROMPT.md` – begge krever nå eksplisitt ja før «Send inn» der også

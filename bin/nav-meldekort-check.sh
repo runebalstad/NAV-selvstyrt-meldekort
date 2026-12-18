@@ -20,6 +20,20 @@ if [ -r /etc/os-release ]; then
   DISTRO="${PRETTY_NAME:-${ID:-ukjent}}"
 fi
 
+# Hold loggen i sjakk – trim til de siste 200 linjene før vi skriver
+if [ -f "$LOG" ] && [ "$(wc -l <"$LOG")" -gt 500 ]; then
+  tail -n 200 "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
+
+# Konfigfilen kan inneholde enhets-ID og topic-navn – si ifra hvis den er for åpen.
+if [ -f "$CONFIG_FILE" ]; then
+  perm=$(stat -c %a "$CONFIG_FILE" 2>/dev/null || true)
+  case "$perm" in
+    600 | 400) ;;
+    *) echo "  ADVARSEL: $CONFIG_FILE har modus $perm – bør være 600 (kun les/skriv for deg). Kjør: chmod 600 \"$CONFIG_FILE\"" >>"$LOG" ;;
+  esac
+fi
+
 echo "$(date '+%Y-%m-%d %H:%M:%S') check ($DISTRO)" >>"$LOG"
 
 [ -f "$DUE_FILE" ] || exit 0

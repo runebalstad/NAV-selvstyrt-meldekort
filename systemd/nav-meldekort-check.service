@@ -3,4 +3,7 @@ Description=Daglig sjekk av NAV-meldekort-frist
 
 [Service]
 Type=oneshot
+# fire.sh starter agenten med nohup og avslutter; uten KillMode=process ville
+# systemd drept agenten sammen med service-cgroupen når oneshotten er ferdig.
+KillMode=process
 ExecStart=%h/.local/bin/nav-meldekort-check.sh

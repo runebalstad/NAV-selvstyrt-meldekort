@@ -30,11 +30,14 @@ install_kdeconnect_hint() {
 
 mkdir -p "$HOME/.local/bin" "$HOME/.local/state/nav-meldekort" "$HOME/.config/systemd/user"
 
-# Ta sikkerhetskopi før en eksisterende, tilpasset prompt overskrives
+# Ta sikkerhetskopi før en eksisterende, tilpasset prompt overskrives.
+# Tidsstemplet backup overskrives aldri, så ingen tilpassing går tapt ved
+# gjentatte installasjoner.
 PROMPT_DEST="$HOME/.local/state/nav-meldekort/AGENT_PROMPT.md"
 if [ -f "$PROMPT_DEST" ]; then
-  cp "$PROMPT_DEST" "$PROMPT_DEST.bak"
-  echo "Din tilpassede AGENT_PROMPT.md er sikkerhetskopiert til AGENT_PROMPT.md.bak før oppdatering."
+  PROMPT_BAK="$PROMPT_DEST.$(date +%Y%m%d-%H%M%S).bak"
+  cp "$PROMPT_DEST" "$PROMPT_BAK"
+  echo "Din tilpassede AGENT_PROMPT.md er sikkerhetskopiert til $(basename "$PROMPT_BAK") før oppdatering."
 fi
 
 install -m 755 "$SRC/bin/nav-meldekort-agent.sh" "$HOME/.local/bin/"

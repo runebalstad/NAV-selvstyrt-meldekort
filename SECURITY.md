@@ -33,7 +33,7 @@ Hvordan verktøyet er tenkt sikret – verifiser gjerne mot dette i en rapport:
 - **Ingen hemmeligheter lagres.** Verktøyet lagrer aldri passord, cookies eller økter. BankID-innloggingen gjør brukeren selv i sin egen Chrome.
 - **Godkjenningsport.** Agentens instruks påbyr oppsummering og et eksplisitt «Send inn?»-spørsmål som må besvares med ja før innsending.
 - **Alt kjører lokalt.** State (`next-due`, `check.log`) og mock-serveren bor på brukerens maskin og er git-ignorert.
-- **Ingen nettverksinntak.** Skriptene leser kun lokale filer; telefon-integrasjonen er valgfri og skjer via lokal KDE Connect.
+- **Kun lokal inntak.** Skriptene leser kun lokale filer og tar imot ingenting fra nettverket. Telefon-integrasjonen er valgfri og utgående: KDE Connect går over det lokale nettverket; ntfy sender et lite varsel (tittel, klikk-lenke og at meldekortet skal sendes – ingen andre personlige data) til valgt ntfy-server, som standard ntfy.sh der alle som kjenner topic-navnet kan lese det.
 - **Minste rettighet.** Alt kjører som innlogget bruker via systemd user units, uten root.
 
 ## Trygg bruk

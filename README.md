@@ -51,7 +51,7 @@ pi-agent                   styrer Chrome via mcp__browse:
 - `systemd` (user units)
 - Valgfritt – meldekort-siden åpnes automatisk på telefonen:
   - **Android:** [KDE Connect](https://kdeconnect.kde.org/) – `export KDECONNECT_DEVICE_ID=<id fra: kdeconnect-cli -l>`
-  - **iOS og Android:** [ntfy](https://ntfy.sh)-appen – abonner på et tilfeldig topic-navn og `export NTFY_TOPIC=<topic>`; trykk på varselet åpner meldekort-siden (selvhostet server: `NTFY_SERVER=<url>`)
+  - **iOS og Android:** [ntfy](https://ntfy.sh)-appen – abonner på et tilfeldig topic-navn (f.eks. `openssl rand -hex 16`) og `export NTFY_TOPIC=<topic>`; trykk på varselet åpner meldekort-siden (selvhostet server: `NTFY_SERVER=<url>`). Topic-navnet fungerer som passord – alle som kjenner det kan lese varslene.
 
 På Omarchy brukes `omarchy agent prompt` og `omarchy notification send` automatisk. Uten Omarchy velger skriptene selv en terminal (kitty/alacritty/foot/gnome-terminal/konsole/xterm) og `notify-send` for varselet – ingen endringer nødvendig.
 
